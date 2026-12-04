@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "cohort_id": "track2-ab-v1",
+  "entrant_id": "zero-shot/anthropic/claude-opus-4-8",
+  "entrant_tier": "zero_shot_llm",
+  "track": "track2",
+  "tier": null,
+  "predictions_sha256": "0b6bfe77de448cd79b20b68a7b897c8ed9e629585decd471ad53a198daee320a",
+  "prediction_count": 18,
+  "committed_at": "2026-12-02T12:00:00.000Z",
+  "earliest_published_at": null,
+  "status": "FORWARD_VALID"
+}

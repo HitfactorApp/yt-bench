@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "cohort_id": "2026-W49",
+  "entrant_id": "specialized/example-ranker-v1",
+  "entrant_tier": "specialized_system",
+  "track": "track1",
+  "tier": "T2_PACKAGE",
+  "predictions_sha256": "ebceb0c17bd431c891dedb16ee208410496b071c4644babf5477602d5e8f6740",
+  "prediction_count": 60,
+  "committed_at": "2026-12-02T12:00:00.000Z",
+  "earliest_published_at": "2026-12-01T14:00:00.000Z",
+  "status": "FORWARD_VALID",
+  "model_version": "fixture-1.0"
+}

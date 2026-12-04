@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "cohort_id": "track2-ab-v1",
+  "entrant_id": "context-rich/anthropic/claude-opus-4-8",
+  "entrant_tier": "context_llm",
+  "track": "track2",
+  "tier": null,
+  "predictions_sha256": "bf13451a8cfd17afbf917cc86784d4f0617f6a9a0e7e6ca6c66657840305999c",
+  "prediction_count": 18,
+  "committed_at": "2026-12-02T12:00:00.000Z",
+  "earliest_published_at": null,
+  "status": "FORWARD_VALID"
+}

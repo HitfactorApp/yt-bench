@@ -1,0 +1,72 @@
+name: verify-pr
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: Install devDependencies
+        run: bun install
+
+      - name: Run unit tests
+        run: bun test tests/
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Verify fixture commitments (yt-bench commit verify)
+        run: |
+          set -euo pipefail
+          for kind in zero-shot context-rich specialized; do
+            bun src/cli.ts commit verify \
+              --commitment "fixtures/commitment-${kind}-2026-W49.json" \
+              --predictions "fixtures/predictions-${kind}-2026-W49.jsonl" \
+              --manifest "fixtures/manifest-track1-2026-W49.jsonl"
+            bun src/cli.ts commit verify \
+              --track track2 \
+              --commitment "fixtures/commitment-ab-${kind}.json" \
+              --predictions "fixtures/predictions-ab-${kind}.jsonl"
+          done
+
+      - name: Score fixtures (yt-bench score)
+        run: |
+          set -euo pipefail
+          bun src/cli.ts score \
+            --manifest fixtures/manifest-track1-2026-W49.jsonl \
+            --outcomes fixtures/outcomes-track1-d30.jsonl \
+            --predictions fixtures/predictions-zero-shot-2026-W49.jsonl,fixtures/predictions-context-rich-2026-W49.jsonl,fixtures/predictions-specialized-2026-W49.jsonl \
+            --commitments fixtures/commitment-zero-shot-2026-W49.json,fixtures/commitment-context-rich-2026-W49.json,fixtures/commitment-specialized-2026-W49.json \
+            --horizon d30 \
+            --out /tmp/yt-bench-ci-d30
+          bun src/cli.ts score \
+            --manifest fixtures/manifest-track1-2026-W49.jsonl \
+            --outcomes fixtures/outcomes-track1-d7.jsonl \
+            --predictions fixtures/predictions-zero-shot-2026-W49.jsonl,fixtures/predictions-context-rich-2026-W49.jsonl,fixtures/predictions-specialized-2026-W49.jsonl \
+            --commitments fixtures/commitment-zero-shot-2026-W49.json,fixtures/commitment-context-rich-2026-W49.json,fixtures/commitment-specialized-2026-W49.json \
+            --horizon d7 \
+            --out /tmp/yt-bench-ci-d7
+          bun src/cli.ts score \
+            --manifest fixtures/manifest-track2-ab.jsonl \
+            --outcomes fixtures/outcomes-track2-ab.jsonl \
+            --predictions fixtures/predictions-ab-zero-shot.jsonl,fixtures/predictions-ab-context-rich.jsonl,fixtures/predictions-ab-specialized.jsonl \
+            --commitments fixtures/commitment-ab-zero-shot.json,fixtures/commitment-ab-context-rich.json,fixtures/commitment-ab-specialized.json \
+            --horizon ab \
+            --out /tmp/yt-bench-ci-ab
+
+      - name: Verify community PR submissions
+        run: bun run verify-pr

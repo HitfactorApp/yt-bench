@@ -1,0 +1,65 @@
+{
+  "name": "yt-bench",
+  "version": "1.0.0",
+  "description": "Open-source, forward-only benchmark harness for predicting YouTube video performance.",
+  "license": "MIT",
+  "homepage": "https://hitfactorapp.com/benchmark",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HitfactorApp/yt-bench.git"
+  },
+  "bugs": {
+    "url": "https://github.com/HitfactorApp/yt-bench/issues"
+  },
+  "type": "module",
+  "bin": {
+    "yt-bench": "./src/cli.ts"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./stats": "./src/stats.ts",
+    "./commit": "./src/commit.ts",
+    "./score": "./src/score.ts",
+    "./fetch-thumbs": "./src/fetch-thumbs.ts",
+    "./baselines/zero-shot": "./src/baselines/zero-shot.ts",
+    "./baselines/context-rich": "./src/baselines/context-rich.ts",
+    "./baselines/providers": "./src/baselines/providers.ts"
+  },
+  "files": [
+    "src",
+    "fixtures",
+    "LICENSE",
+    "README.md",
+    "SPEC.md",
+    "tsconfig.json"
+  ],
+  "scripts": {
+    "test": "bun test tests/",
+    "score": "bun src/cli.ts score",
+    "commit": "bun src/cli.ts commit",
+    "fetch-thumbs": "bun src/cli.ts fetch-thumbs",
+    "baseline:zero-shot": "bun src/baselines/zero-shot.ts",
+    "baseline:context-rich": "bun src/baselines/context-rich.ts",
+    "verify-pr": "bun src/verify-submissions.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.1",
+    "bun-types": "^1.3.13",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  },
+  "keywords": [
+    "youtube",
+    "benchmark",
+    "prediction",
+    "llm",
+    "ranking",
+    "evaluation"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "cohort_id": "track2-ab-v1",
+  "entrant_id": "specialized/example-ranker-v1",
+  "entrant_tier": "specialized_system",
+  "track": "track2",
+  "tier": null,
+  "predictions_sha256": "1f505c00282275436ca9852dca76da39964e84c2f53ca37894dce1b9a17aac38",
+  "prediction_count": 18,
+  "committed_at": "2026-12-02T12:00:00.000Z",
+  "earliest_published_at": null,
+  "status": "FORWARD_VALID"
+}
