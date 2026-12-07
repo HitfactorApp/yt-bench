@@ -15,6 +15,11 @@ Built and maintained by **[Hitfactor](https://hitfactorapp.com)**.
 3. Measure accuracy together with cost and latency per video.
 4. Provide an auditable commitment protocol and deterministic scoring CLI.
 
+## Cohorts vs. Fixtures
+
+- `cohorts/<cohort_id>/` holds real public YouTube manifests (for example `cohorts/2026-W49/manifest-track1-2026-W49.jsonl`). New weekly forward cohorts publish every Wednesday at 14:15 UTC.
+- `fixtures/` holds synthetic test data with placeholder channel and video IDs for unit tests, `--dry-run` checks, and local `score` verification. Do not pass `fixtures/` manifests to `fetch-thumbs`.
+
 ## Quickstart
 
 Run the test suite:
@@ -50,11 +55,11 @@ bun src/cli.ts score \
 
 ### 1. Download and verify thumbnails
 
-The repository stores zero copyrighted thumbnail images. Download and hash-verify thumbnails locally before multimodal runs:
+The repository stores zero copyrighted thumbnail images. Download and hash-verify thumbnails locally from a real cohort manifest before multimodal runs:
 
 ```bash
 bun src/cli.ts fetch-thumbs \
-  --manifest fixtures/manifest-track1-2026-W49.jsonl \
+  --manifest cohorts/2026-W49/manifest-track1-2026-W49.jsonl \
   --out-dir .thumbs
 ```
 
@@ -65,7 +70,7 @@ Both reference tiers support `--dry-run` (zero network calls) and append-only JS
 ```bash
 # Zero-shot tier (target video inputs only)
 bun src/cli.ts baseline zero-shot \
-  --manifest fixtures/manifest-track1-2026-W49.jsonl \
+  --manifest cohorts/2026-W49/manifest-track1-2026-W49.jsonl \
   --provider anthropic \
   --model claude-opus-5-5 \
   --tier T2_PACKAGE \
@@ -75,7 +80,7 @@ bun src/cli.ts baseline zero-shot \
 
 # Context-rich tier (adds top and bottom prior videos from channel_history)
 bun src/cli.ts baseline context-rich \
-  --manifest fixtures/manifest-track1-2026-W49.jsonl \
+  --manifest cohorts/2026-W49/manifest-track1-2026-W49.jsonl \
   --provider google \
   --model gemini-4-neon \
   --tier T2_PACKAGE \
@@ -93,7 +98,7 @@ Create a canonical SHA-256 commitment file for sorted predictions:
 ```bash
 bun src/cli.ts commit create \
   --predictions /tmp/preds-zero-shot.jsonl \
-  --manifest fixtures/manifest-track1-2026-W49.jsonl \
+  --manifest cohorts/2026-W49/manifest-track1-2026-W49.jsonl \
   --out /tmp/commitment.json
 ```
 
@@ -103,7 +108,7 @@ Verify hash integrity and the 72-hour forward window (`committed_at <= earliest_
 bun src/cli.ts commit verify \
   --commitment /tmp/commitment.json \
   --predictions /tmp/preds-zero-shot.jsonl \
-  --manifest fixtures/manifest-track1-2026-W49.jsonl
+  --manifest cohorts/2026-W49/manifest-track1-2026-W49.jsonl
 ```
 
 Late commitments remain scorable for retrospective analysis, receive the `RETROSPECTIVE` flag, and stay off the live forward leaderboard unless `--include-retrospective` is passed.
