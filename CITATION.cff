@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use yt-bench in your research or benchmark evaluations, please cite it using this metadata."
+type: software
+title: "yt-bench: Forward-Only Benchmark Harness for Predicting YouTube Video Performance"
+authors:
+  - family-names: "Heisig"
+    given-names: "Matt"
+    affiliation: "Hitfactor"
+date-released: "2026-12-04"
+license: MIT
+url: "https://hitfactorapp.com/benchmark"
+repository-code: "https://github.com/HitFactorApp/yt-bench"
+keywords:
+  - youtube
+  - benchmark
+  - llm-evaluation
+  - video-analytics
+  - prediction
+  - devrel
+  - open-data
