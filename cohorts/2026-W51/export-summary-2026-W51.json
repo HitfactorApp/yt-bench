@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "cohort_id": "2026-W51",
+  "exported_at": "2026-12-16T14:15:01.304Z",
+  "dry_run": false,
+  "files": {
+    "track1_manifest": {
+      "filename": "manifest-track1-2026-W51.jsonl",
+      "rows": 40,
+      "sha256": "864879d784743d48166bf02507d9aa435a62c938561cbbe94b7b07d8e6f77c5a"
+    },
+    "track1_outcomes_d7": {
+      "filename": "outcomes-track1-d7.jsonl",
+      "rows": 151,
+      "sha256": "1b8504addaafaaea034e1ea7db60e348baca61692b6da565a6c5c5f21c71da68"
+    },
+    "track1_outcomes_d30": {
+      "filename": "outcomes-track1-d30.jsonl",
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "track2_manifest": {
+      "filename": "manifest-track2-ab.jsonl",
+      "rows": 166,
+      "sha256": "87a7fe2c94a9b041dce555197731f2d19c83e2a5b6211f8b03bfef0b293806df"
+    },
+    "track2_outcomes": {
+      "filename": "outcomes-track2-ab.jsonl",
+      "rows": 166,
+      "sha256": "a50633618abb4819564e65c5424a70d71b7d75daebdb19006584fc309c6d7a0a"
+    }
+  },
+  "track2_sources": {
+    "studio": 0,
+    "wayback": 0,
+    "rotations": 166
+  },
+  "skipped": {
+    "track1_manifest": {
+      "customer_channel": 0,
+      "not_in_panel": 0,
+      "per_channel_cap": 0,
+      "invalid_cohort": 0,
+      "invalid_public_id": 0,
+      "invalid_timestamp": 0,
+      "pre_view_rule": 0,
+      "short_form": 0,
+      "late_capture": 0,
+      "missing_title": 0,
+      "missing_hook": 0,
+      "duplicate": 0
+    },
+    "track1_outcomes_d7": {
+      "customer_channel": 0,
+      "not_in_panel": 0,
+      "invalid_public_id": 0,
+      "invalid_age": 0,
+      "invalid_timestamp": 0,
+      "pre_view_rule": 0,
+      "low_views": 0,
+      "invalid_rel": 0,
+      "duplicate": 0
+    },
+    "track1_outcomes_d30": {
+      "customer_channel": 0,
+      "not_in_panel": 0,
+      "invalid_public_id": 0,
+      "invalid_age": 0,
+      "invalid_timestamp": 0,
+      "pre_view_rule": 0,
+      "low_views": 0,
+      "invalid_rel": 0,
+      "duplicate": 0
+    },
+    "track2": {
+      "customer_channel": 0,
+      "unsupported_source": 0,
+      "invalid_public_id": 0,
+      "identical_arms": 0,
+      "duplicate": 0
+    }
+  },
+  "submission": {
+    "track": "track1",
+    "cohortId": "2026-W51",
+    "tier": "T2_PACKAGE",
+    "entrantId": "hitfactor/hybrid-v1",
+    "scorerId": "hitfactor-hybrid-v1",
+    "modelVersion": "hitfactor-hybrid-v1",
+    "totalInputs": 40,
+    "scoredCount": 35,
+    "skippedCount": 5,
+    "degradedCount": 0,
+    "degradedReasons": [],
+    "totalCostUsd": null,
+    "medianLatencyMs": 4920.925,
+    "commitmentStatus": "FORWARD_VALID",
+    "predictionsSha256": "a23f3a1ebc04172b067b9f58b1b6d02509b3d81d3c8607ec93660594a4c67cd0"
+  }
+}
