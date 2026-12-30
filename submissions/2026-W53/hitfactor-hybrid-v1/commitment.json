@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "track": "track1",
+  "cohort_id": "2026-W53",
+  "tier": "T2_PACKAGE",
+  "entrant_id": "hitfactor/hybrid-v1",
+  "entrant_tier": "specialized_system",
+  "scorer_id": "hitfactor-hybrid-v1",
+  "model_version": "hitfactor-hybrid-v1",
+  "predictions_file": "predictions-hitfactor-hybrid-v1-2026-W53.jsonl",
+  "prediction_count": 24,
+  "predictions_count": 24,
+  "predictions_sha256": "196f2b686234f4bd9137dd35aad97425f29ac7b34abd4a717c4354e47b6d2b9c",
+  "committed_at": "2026-12-30T15:03:35.864Z",
+  "earliest_published_at": "2026-12-28T03:00:52.000Z",
+  "commitment_deadline_at": "2026-12-31T03:00:52.000Z",
+  "status": "FORWARD_VALID",
+  "commitment_status": "FORWARD_VALID",
+  "retrospective_reason": null,
+  "total_cost_usd": null,
+  "median_latency_ms": 1371.718
+}
